@@ -2,7 +2,7 @@
 	"name": "postgres_src",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "ls_postgres",
+			"referenceName": "PostgreSql_ls",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],

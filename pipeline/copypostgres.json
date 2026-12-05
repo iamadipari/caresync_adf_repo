@@ -18,7 +18,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from PUBLIC.hospitals",
+							"value": "SELECT *\nFROM public.hospitals;",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
