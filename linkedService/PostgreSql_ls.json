@@ -1,0 +1,23 @@
+{
+	"name": "PostgreSql_ls",
+	"properties": {
+		"annotations": [],
+		"type": "PostgreSqlV2",
+		"typeProperties": {
+			"server": "ep-floral-bird-bddm1anb-pooler.c-8.us-east-2.aws.neon.tech",
+			"port": 5432,
+			"database": "neondb",
+			"username": "neondb_owner",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_AzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "new-key-post"
+			},
+			"sslMode": 2,
+			"authenticationType": "Basic"
+		}
+	}
+}
