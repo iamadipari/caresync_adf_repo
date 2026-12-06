@@ -122,7 +122,7 @@
 				]
 			},
 			{
-				"name": "landing to branch",
+				"name": "landing to bronze",
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
@@ -167,7 +167,7 @@
 				"type": "DatabricksNotebook",
 				"dependsOn": [
 					{
-						"activity": "landing to branch",
+						"activity": "landing to bronze",
 						"dependencyConditions": [
 							"Succeeded"
 						]
