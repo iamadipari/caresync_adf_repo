@@ -200,7 +200,7 @@
 				}
 			},
 			{
-				"name": "update_failed_status",
+				"name": "update_success_status",
 				"type": "Script",
 				"dependsOn": [
 					{
@@ -227,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "@concat(\n    'UPDATE ctrl.audit_log SET status = ''SUCCESS'', ',\n    'end_time = SYSUTCDATETIME(), ',\n    'records_written = ', \n    string(activity('bronze to silver').output.runOutput),\n    ' WHERE adf_run_id = ''',\n    pipeline().parameters.adf_run_id,\n    ''' AND table_id = ',\n    string(pipeline().parameters.table_id)\n)",
+								"value": "@concat(\n    'UPDATE ctrl.audit_log SET ',\n    'status = ''SUCCESS'', ',\n    'end_time = SYSUTCDATETIME(), ',\n    'records_written = ',\n    string(activity('bronze to silver').output.runOutput),\n    ' WHERE adf_run_id = ''',\n    pipeline().parameters.adf_run_id,\n    ''' AND table_id = ',\n    string(pipeline().parameters.table_id),\n    ';'\n)",
 								"type": "Expression"
 							}
 						}
