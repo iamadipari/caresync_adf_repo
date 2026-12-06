@@ -144,7 +144,7 @@
 					"notebookPath": "/Users/apari6038_gmail.com#ext#@apari6038gmail.onmicrosoft.com/caresync-adb-repo/landing_bronze",
 					"baseParameters": {
 						"landing_timestamp": {
-							"value": "@activity('resdt tbl details').output.firstRowvariables('start time')",
+							"value": "@variables('start time')",
 							"type": "Expression"
 						},
 						"source_system": {
@@ -185,7 +185,7 @@
 					"notebookPath": "/Users/apari6038_gmail.com#ext#@apari6038gmail.onmicrosoft.com/caresync-adb-repo/bronze_to_silver",
 					"baseParameters": {
 						"landing_timestamp": {
-							"value": "@activity('resdt tbl details').output.firstRowvariables('start time')",
+							"value": "@variables('start time')",
 							"type": "Expression"
 						},
 						"table_name": {
