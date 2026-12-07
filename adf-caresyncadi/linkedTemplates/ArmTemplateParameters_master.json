@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-caresyncadi"
+		},
+		"AzureDatabricks_caresync_properties_typeProperties_existingClusterId": {
+			"value": "1206-105325-938jox3v"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_server": {
+			"value": "caresyncserver-adi.database.windows.net"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_database": {
+			"value": "sql-db-adi-care"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_userName": {
+			"value": "adiparida"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://caresync-keyvaultadi.vault.azure.net/"
+		},
+		"PostgreSql_ls_properties_typeProperties_server": {
+			"value": "ep-floral-bird-bddm1anb-pooler.c-8.us-east-2.aws.neon.tech"
+		},
+		"PostgreSql_ls_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"PostgreSql_ls_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"ls_adls_care_properties_typeProperties_url": {
+			"value": "https://caresyncstorageadi.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

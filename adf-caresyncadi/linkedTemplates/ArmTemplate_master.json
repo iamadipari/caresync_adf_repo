@@ -1,0 +1,105 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "adf-caresyncadi"
+		},
+		"AzureDatabricks_caresync_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1206-105325-938jox3v"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresyncserver-adi.database.windows.net"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "sql-db-adi-care"
+		},
+		"AzureSqlDatabase_ls_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adiparida"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresync-keyvaultadi.vault.azure.net/"
+		},
+		"PostgreSql_ls_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-floral-bird-bddm1anb-pooler.c-8.us-east-2.aws.neon.tech"
+		},
+		"PostgreSql_ls_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"PostgreSql_ls_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"ls_adls_care_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncstorageadi.dfs.core.windows.net/"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-caresyncadi_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_AzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"ls_adls_care_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_care_properties_typeProperties_url')]"
+					},
+					"AzureDatabricks_caresync_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('AzureDatabricks_caresync_properties_typeProperties_existingClusterId')]"
+					},
+					"AzureSqlDatabase_ls_properties_typeProperties_server": {
+						"value": "[parameters('AzureSqlDatabase_ls_properties_typeProperties_server')]"
+					},
+					"AzureSqlDatabase_ls_properties_typeProperties_database": {
+						"value": "[parameters('AzureSqlDatabase_ls_properties_typeProperties_database')]"
+					},
+					"AzureSqlDatabase_ls_properties_typeProperties_userName": {
+						"value": "[parameters('AzureSqlDatabase_ls_properties_typeProperties_userName')]"
+					},
+					"PostgreSql_ls_properties_typeProperties_server": {
+						"value": "[parameters('PostgreSql_ls_properties_typeProperties_server')]"
+					},
+					"PostgreSql_ls_properties_typeProperties_database": {
+						"value": "[parameters('PostgreSql_ls_properties_typeProperties_database')]"
+					},
+					"PostgreSql_ls_properties_typeProperties_username": {
+						"value": "[parameters('PostgreSql_ls_properties_typeProperties_username')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
