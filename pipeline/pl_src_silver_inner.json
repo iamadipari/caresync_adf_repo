@@ -446,7 +446,8 @@
 												"folder": {
 													"value": "@concat(\n    activity('resdt tbl details').output.firstRow.source_system,\n    '/',\n    activity('resdt tbl details').output.firstRow.source_table_name,\n    '/',\n    variables('start time')\n)",
 													"type": "Expression"
-												}
+												},
+												"container": "landing"
 											}
 										}
 									]
