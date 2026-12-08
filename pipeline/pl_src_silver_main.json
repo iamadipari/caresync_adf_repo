@@ -147,6 +147,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "update pipeline as failed",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "ingest from src to silver",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "innere pipeline failed",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
