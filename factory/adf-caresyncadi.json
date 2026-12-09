@@ -1,0 +1,12 @@
+{
+	"name": "adf-caresyncadi",
+	"properties": {
+		"globalParameters": {
+			"email_receipent": {
+				"type": "string",
+				"value": "adiparida11995@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
